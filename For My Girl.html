@@ -1,0 +1,740 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Dania ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #160b20, #32102d, #5a183d);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #ff4f9a;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #b84cff;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .container {
+            width: min(90%, 700px);
+            text-align: center;
+            padding: 50px 35px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+            position: relative;
+            z-index: 2;
+            animation: appear 1.5s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .heart {
+            font-size: 55px;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.15);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+
+            60% {
+                transform: scale(1.18);
+            }
+        }
+
+        .small-text {
+            font-size: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #ffb7d8;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(55px, 12vw, 100px);
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, #ffb6d9, #fff);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s infinite linear;
+            margin-bottom: 10px;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position: 0%;
+            }
+
+            100% {
+                background-position: 200%;
+            }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #ffd6e8;
+            margin-bottom: 35px;
+        }
+
+        .open-btn {
+            border: none;
+            padding: 15px 32px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #ff4f9a, #ff77b7);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 79, 154, 0.35);
+            transition: 0.3s ease;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(255, 79, 154, 0.5);
+        }
+
+        /* CONFESSION */
+
+        .letter {
+            display: none;
+            margin-top: 35px;
+            text-align: left;
+            line-height: 1.9;
+            color: #ffe8f2;
+            font-size: 17px;
+            animation: letterAppear 1s ease;
+        }
+
+        .letter.show {
+            display: block;
+        }
+
+        @keyframes letterAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter p {
+            margin-bottom: 22px;
+        }
+
+        .greeting {
+            font-size: 21px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .big-confession {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #ffb6d9;
+            margin: 25px 0;
+        }
+
+        .highlight {
+            color: #ff9fc8;
+            font-weight: bold;
+        }
+
+        .ending {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 23px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 25px;
+            color: #ffb7d8;
+            font-style: italic;
+        }
+
+        /* FINAL QUESTION */
+
+        .final-screen {
+            display: none;
+            margin-top: 50px;
+            padding-top: 45px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            animation: finalAppear 1.5s ease;
+        }
+
+        .final-screen.show {
+            display: block;
+        }
+
+        @keyframes finalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .final-heart {
+            font-size: 70px;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 15px;
+        }
+
+        .final-screen h2 {
+            font-size: clamp(32px, 7vw, 55px);
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .final-screen p {
+            color: #ffd6e8;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .yes-btn,
+        .maybe-btn {
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .yes-btn {
+            background: linear-gradient(90deg, #ff4f9a, #ff77b7);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,79,154,0.35);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .maybe-btn {
+            background: rgba(255,255,255,0.12);
+            color: #ffd6e8;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .maybe-btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* ANSWER */
+
+        .answer {
+            display: none;
+            margin-top: 30px;
+            animation: letterAppear 1s ease;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .answer h3 {
+            font-size: 30px;
+            color: #ffb6d9;
+            margin-bottom: 10px;
+        }
+
+        .answer p {
+            color: #ffe8f2;
+        }
+
+        /* FLOATING HEARTS */
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 40px 22px;
+                border-radius: 25px;
+            }
+
+            .letter {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+
+            h1 {
+                font-size: 65px;
+            }
+
+            .big-confession {
+                font-size: 26px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .yes-btn,
+            .maybe-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">❤️</div>
+
+        <div class="small-text">
+            A little something for
+        </div>
+
+        <h1>Dania</h1>
+
+        <div class="subtitle">
+            There is something I've been wanting to tell you...
+        </div>
+
+        <button class="open-btn" onclick="openLetter()">
+            Open My Heart 💌
+        </button>
+
+
+        <!-- CONFESSION -->
+
+        <div class="letter" id="letter">
+
+            <div class="greeting">
+                Dania, I don't really know how to say this without sounding nervous,
+                but I want to be honest with you.
+            </div>
+
+            <div class="big-confession">
+                I really like you. ❤️
+            </div>
+
+            <p>
+                There's something about you that keeps catching my attention.
+                I think you're beautiful, and honestly, I find myself
+                admiring you more than I probably should.
+            </p>
+
+            <p>
+                I like your voice too. There's just something about hearing
+                you talk that makes me want to keep listening.
+                And your laugh… okay, I haven't even heard your laugh properly yet,
+                but somehow I already feel like it's the kind of laugh that
+                would make me blush and forget what I was about to say. 😭
+            </p>
+
+            <p>
+                And yes, I'm attracted to your body too.
+                I won't pretend I'm not.
+                But it's not <em>just</em> that.
+                There's something about
+                <span class="highlight">you as a person</span>
+                that makes me genuinely interested in getting closer to you.
+            </p>
+
+            <p>
+                I don't expect you to feel the same way,
+                and I don't want to pressure you into anything.
+                I just didn't want to keep hiding how I feel.
+            </p>
+
+            <div class="ending">
+                I like you, Dania. More than I probably should. ❤️
+            </div>
+
+            <p style="text-align:center; margin-top:20px;">
+                And if you'd give me a chance,
+                I'd really like to get to know you better.
+            </p>
+
+            <div class="signature">
+                — From someone who finally found the courage to tell you
+            </div>
+
+        </div>
+
+
+        <!-- FINAL QUESTION -->
+
+        <div class="final-screen" id="finalScreen">
+
+            <div class="final-heart">
+                💗
+            </div>
+
+            <h2>
+                Will You Give Me A Chance?
+            </h2>
+
+            <p>
+                I don't know what your answer will be,
+                and that's okay.
+                <br><br>
+                I just hope you'll give me the opportunity
+                to get to know you better. ❤️
+            </p>
+
+            <div class="buttons">
+
+                <button class="yes-btn" onclick="sayYes()">
+                    Yes ❤️
+                </button>
+
+                <button class="maybe-btn" onclick="sayMaybe()">
+                    Let me think 😳
+                </button>
+
+            </div>
+
+            <div class="answer" id="answer">
+
+                <h3 id="answerTitle"></h3>
+
+                <p id="answerText"></p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            Made with a little courage & a lot of feelings ❤️
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* OPEN CONFESSION */
+
+        function openLetter() {
+
+            const letter =
+                document.getElementById("letter");
+
+            const button =
+                document.querySelector(".open-btn");
+
+            letter.classList.add("show");
+
+            button.style.display = "none";
+
+            createHeartBurst();
+
+            /*
+                Wait a little before showing
+                the final question.
+            */
+
+            setTimeout(() => {
+
+                const finalScreen =
+                    document.getElementById("finalScreen");
+
+                finalScreen.classList.add("show");
+
+                setTimeout(() => {
+
+                    finalScreen.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                }, 300);
+
+            }, 6000);
+        }
+
+
+        /* YES */
+
+        function sayYes() {
+
+            const answer =
+                document.getElementById("answer");
+
+            const title =
+                document.getElementById("answerTitle");
+
+            const text =
+                document.getElementById("answerText");
+
+            title.innerHTML =
+                "You just made me really happy. ❤️";
+
+            text.innerHTML =
+                "Thank you for giving me a chance. " +
+                "I promise I'll treasure it. " +
+                "I'm really looking forward to getting to know you better. ❤️";
+
+            answer.classList.add("show");
+
+            createHeartBurst();
+
+            createMassiveHearts();
+        }
+
+
+        /* MAYBE */
+
+        function sayMaybe() {
+
+            const answer =
+                document.getElementById("answer");
+
+            const title =
+                document.getElementById("answerTitle");
+
+            const text =
+                document.getElementById("answerText");
+
+            title.innerHTML =
+                "That's okay. Take your time. 😳❤️";
+
+            text.innerHTML =
+                "I don't want you to feel pressured at all. " +
+                "I'm just glad I finally had the courage to tell you " +
+                "how I feel.";
+
+            answer.classList.add("show");
+        }
+
+
+        /* FLOATING HEART */
+
+        function createFloatingHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.className =
+                "floating-heart";
+
+            const hearts = [
+                "❤️",
+                "💕",
+                "💗",
+                "💖",
+                "💘"
+            ];
+
+            heart.innerHTML =
+                hearts[
+                    Math.floor(
+                        Math.random() * hearts.length
+                    )
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (12 + Math.random() * 25) + "px";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 6) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 12000);
+        }
+
+
+        setInterval(createFloatingHeart, 700);
+
+
+        /* HEART BURST */
+
+        function createHeartBurst() {
+
+            for (let i = 0; i < 25; i++) {
+
+                const heart =
+                    document.createElement("div");
+
+                heart.className =
+                    "floating-heart";
+
+                const hearts = [
+                    "❤️",
+                    "💕",
+                    "💗",
+                    "💖"
+                ];
+
+                heart.innerHTML =
+                    hearts[
+                        Math.floor(
+                            Math.random() * hearts.length
+                        )
+                    ];
+
+                heart.style.left =
+                    (40 + Math.random() * 20) + "vw";
+
+                heart.style.bottom =
+                    (40 + Math.random() * 20) + "vh";
+
+                heart.style.fontSize =
+                    (15 + Math.random() * 25) + "px";
+
+                heart.style.animationDuration =
+                    (2 + Math.random() * 3) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+
+
+        /* MASSIVE HEART EFFECT */
+
+        function createMassiveHearts() {
+
+            for (let i = 0; i < 60; i++) {
+
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 80);
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+```
